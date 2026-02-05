@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>One Important Question ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:'Poppins',sans-serif;
+overflow:hidden;
+color:white;
+}
+
+/* Animated luxury gradient */
+
+body::before{
+content:"";
+position:fixed;
+width:300%;
+height:300%;
+background:linear-gradient(
+45deg,
+#ff758c,
+#ff7eb3,
+#fad0c4,
+#ffd1ff
+);
+animation:gradientMove 18s ease infinite;
+z-index:-1;
+}
+
+@keyframes gradientMove{
+0%{transform:translate(-20%,-20%)}
+50%{transform:translate(-5%,-5%)}
+100%{transform:translate(-20%,-20%)}
+}
+
+/* INTRO SCREEN */
+
+.intro{
+position:fixed;
+inset:0;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:28px;
+letter-spacing:3px;
+transition:1.6s;
+z-index:10;
+}
+
+.intro.fade{
+opacity:0;
+pointer-events:none;
+}
+
+/* CARD */
+
+.card{
+backdrop-filter:blur(25px);
+background:rgba(255,255,255,0.12);
+padding:80px;
+border-radius:28px;
+text-align:center;
+box-shadow:0 30px 120px rgba(0,0,0,0.35);
+max-width:90%;
+}
+
+.question{
+font-family:'Dancing Script',cursive;
+font-size:54px;
+min-height:80px;
+margin-bottom:50px;
+}
+
+/* BUTTONS */
+
+button{
+padding:16px 38px;
+font-size:20px;
+border:none;
+border-radius:14px;
+cursor:pointer;
+}
+
+#yes{
+background:#ff4d6d;
+transition:.25s;
+}
+
+#yes:hover{
+transform:scale(1.15);
+box-shadow:0 12px 35px rgba(0,0,0,0.4);
+}
+
+/* Magnetic effect */
+
+.magnetic{
+transition:transform .18s ease;
+}
+
+/* ESCAPING NO */
+
+#no{
+position:fixed;
+background:#2b2b2b;
+transition:transform .45s cubic-bezier(.17,.67,.32,1.49);
+cursor:not-allowed;
+}
+
+/* ROMANTIC SCREEN */
+
+.romantic{
+position:fixed;
+inset:0;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+opacity:0;
+pointer-events:none;
+transition:1.2s;
+}
+
+.romantic.show{
+opacity:1;
+pointer-events:auto;
+}
+
+.romantic h2{
+font-family:'Dancing Script',cursive;
+font-size:70px;
+}
+
+.gif{
+width:320px;
+margin-top:40px;
+border-radius:20px;
+box-shadow:0 20px 60px rgba(0,0,0,.45);
+}
+
+/* HEARTS */
+
+.heart{
+position:absolute;
+font-size:24px;
+animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+from{transform:translateY(100vh)}
+to{transform:translateY(-10vh);opacity:0}
+}
+
+canvas{
+position:fixed;
+pointer-events:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="intro" id="intro">
+✨ Just one moment...
+</div>
+
+
+<div class="card">
+<div class="question" id="question"></div>
+
+<button id="yes" class="magnetic">Yes 😍</button>
+<button id="no">No</button>
+</div>
+
+
+<div class="romantic" id="romantic">
+<h2>You just made me the happiest Person❤️</h2>
+
+<img class="gif"
+src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExOGtxN2ZqczZlYnpxMzZvZ25iaTVveHhwZjc4bXNwb2xseng2cnpseiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/lqAOwKEdc9nlLDRYDU/giphy.gif">
+</div>
+
+<canvas id="confetti"></canvas>
+
+<audio id="music"
+src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8a7e6cfdc.mp3?filename=romantic-background-112191.mp3">
+</audio>
+
+<script>
+
+/* CINEMATIC INTRO */
+
+setTimeout(()=>{
+document.getElementById("intro").classList.add("fade");
+},1800);
+
+
+/* TYPING EFFECT */
+
+setTimeout(type,2000);
+const text="Will you be my Valentine Bb? ❤️";
+let i=0;
+
+function type(){
+if(i<text.length){
+document.getElementById("question").innerHTML+=text.charAt(i);
+i++;
+setTimeout(type,55);
+}
+}
+
+setTimeout(type,2000);
+
+
+/* MAGNETIC YES BUTTON */
+
+const yes=document.getElementById("yes");
+
+yes.addEventListener("mousemove",(e)=>{
+const rect=yes.getBoundingClientRect();
+const x=e.clientX-rect.left-rect.width/2;
+const y=e.clientY-rect.top-rect.height/2;
+
+yes.style.transform=`translate(${x*0.25}px,${y*0.35}px) scale(1.12)`;
+});
+
+yes.addEventListener("mouseleave",()=>{
+yes.style.transform="translate(0,0)";
+});
+
+
+
+/* ESCAPING NO */
+
+const no=document.getElementById("no");
+
+function moveNo(){
+
+const padding=140;
+
+const x=Math.random()*(window.innerWidth-padding);
+const y=Math.random()*(window.innerHeight-padding);
+
+no.style.transform=`translate(${x-window.innerWidth/2}px,
+${y-window.innerHeight/2}px)`;
+}
+
+document.addEventListener("mousemove",(e)=>{
+
+const rect=no.getBoundingClientRect();
+
+const dist=Math.hypot(
+e.clientX-(rect.left+rect.width/2),
+e.clientY-(rect.top+rect.height/2)
+);
+
+if(dist<170){
+moveNo();
+}
+});
+
+no.addEventListener("mouseenter",moveNo);
+document.addEventListener("touchstart",moveNo);
+
+
+
+/* YES CLICK EXPERIENCE */
+
+yes.onclick=()=>{
+
+document.getElementById("music").play();
+
+startConfetti();
+
+document.getElementById("romantic").classList.add("show");
+
+setTimeout(createHearts,400);
+};
+
+
+
+/* CONFETTI */
+
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let pieces=[];
+
+function startConfetti(){
+
+for(let i=0;i<200;i++){
+pieces.push({
+x:Math.random()*canvas.width,
+y:Math.random()*-canvas.height,
+size:Math.random()*8+4,
+speed:Math.random()*3+2,
+color:`hsl(${Math.random()*360},100%,50%)`
+});
+}
+
+animate();
+}
+
+function animate(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+pieces.forEach(p=>{
+ctx.fillStyle=p.color;
+ctx.fillRect(p.x,p.y,p.size,p.size);
+
+p.y+=p.speed;
+
+if(p.y>canvas.height){
+p.y=-10;
+}
+});
+
+requestAnimationFrame(animate);
+}
+
+
+
+/* FLOATING HEARTS */
+
+function createHearts(){
+
+setInterval(()=>{
+
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*30+20)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+
+},220);
+}
+
+</script>
+
+</body>
+</html>
